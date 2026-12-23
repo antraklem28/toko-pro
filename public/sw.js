@@ -1,5 +1,5 @@
 const CACHE = "tokopro-v1";
-const CORE = ["/", "/manifest.json"];
+const CORE = ["/toko-pro/", "/toko-pro/manifest.json"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(CORE)));

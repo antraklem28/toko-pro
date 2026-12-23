@@ -21,7 +21,7 @@ export default function Pwa() {
     window.addEventListener("offline", update);
 
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("/sw.js").catch(() => undefined);
+      navigator.serviceWorker.register("/toko-pro/sw.js", { scope: "/toko-pro/" }).catch(() => undefined);
     }
 
     const channel = supabase?.channel("transactions-live")
