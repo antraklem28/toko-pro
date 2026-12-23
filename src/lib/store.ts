@@ -13,6 +13,60 @@ export type Transaction = {
 };
 
 const TRANSACTIONS_KEY = "tokopro.transactions";
+const STORE_KEY = "tokopro.store";
+const PRODUCTS_KEY = "tokopro.products";
+
+export type StoreProfile = {
+  name: string;
+  branch: string;
+  owner: string;
+  logo: string;
+  accent: string;
+};
+
+export type Product = {
+  id: string;
+  name: string;
+  category: string;
+  price: number;
+  stock: number;
+};
+
+export const defaultStore: StoreProfile = {
+  name: "Toko Sejahtera",
+  branch: "Cabang Utama",
+  owner: "Dimas Saputra",
+  logo: "",
+  accent: "#17956b",
+};
+
+export function getStoreProfile(): StoreProfile {
+  if (typeof window === "undefined") return defaultStore;
+  try {
+    return { ...defaultStore, ...JSON.parse(localStorage.getItem(STORE_KEY) || "{}") };
+  } catch {
+    return defaultStore;
+  }
+}
+
+export function saveStoreProfile(profile: StoreProfile) {
+  localStorage.setItem(STORE_KEY, JSON.stringify(profile));
+  window.dispatchEvent(new CustomEvent("tokopro:store"));
+}
+
+export function getProducts(): Product[] {
+  if (typeof window === "undefined") return [];
+  try {
+    return JSON.parse(localStorage.getItem(PRODUCTS_KEY) || "[]");
+  } catch {
+    return [];
+  }
+}
+
+export function saveProducts(products: Product[]) {
+  localStorage.setItem(PRODUCTS_KEY, JSON.stringify(products));
+  window.dispatchEvent(new CustomEvent("tokopro:products"));
+}
 
 export function getLocalTransactions(): Transaction[] {
   if (typeof window === "undefined") return [];
